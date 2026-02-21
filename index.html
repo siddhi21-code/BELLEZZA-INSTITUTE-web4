@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BELLEZA INSTITUTE | Beauty & Makeup Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fdf7f9;
+            color: #333;
+        }
+
+        /* MARQUEE */
+        .marquee {
+            background: #ff2c6d;
+            color: #fff;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #ff2c6d;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        nav ul li a:hover {
+            color: #ff2c6d;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1487412912498-0447578fcca8');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+        }
+
+        /* COMMON SECTION BACKGROUND */
+        .section {
+            padding: 90px 50px;
+            text-align: center;
+            background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+                url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background: linear-gradient(45deg, #ff2c6d, #ff6a88);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* SERVICES */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .service-box {
+            background: #fff;
+            padding: 20px;
+            width: 240px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-box h3 {
+            color: #ff2c6d;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* REVIEWS */
+        .review-box {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .review-box input,
+        .review-box textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .stars span.active {
+            color: #ff2c6d;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            margin-bottom: 15px;
+        }
+
+        .review-stars {
+            color: #ff2c6d;
+        }
+
+        .average {
+            text-align: center;
+            color: #ff2c6d;
+            margin-bottom: 15px;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            margin: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .footer-buttons a {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .whatsapp-footer {
+            background: #25D366;
+        }
+
+        .instagram-footer {
+            background: #E1306C;
+        }
+
+        /* FLOATING WHATSAPP */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 16px;
+            border-radius: 50%;
+            font-size: 18px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .section {
+                padding: 70px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="marquee">
+        <marquee>✨ Bridal Offers Available Now | Book Your Appointment Today | Professional Makeup & Hair Styling ✨
+        </marquee>
+    </div>
+
+    <header>
+        <div class="logo">BELLEZA <span>INSTITUTE</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Our Work</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <h2><i>Be Bold. Be Beautiful. Be BELLEZA.
+                    Welcome to BELLEZA Institute - Your Trusted Beauty & Makeup Parlour.
+                    We specialize in Bridal Makeup, Party Glam & Professional Beauty Services.
+                    Join our Certified Makeup & Beauty Courses to build your dream career.
+                    Enhance Your Beauty. Empower Your Future.</i></h2>
+            <a href="https://wa.me/918600900763?text=Hello%20I%20want%20to%20book%20an%20appointment" class="btn"
+                target="_blank">Book Now</a>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service-box">
+                <h3>Bridal Makeup At BELLEZA INSTITUTE, we create flawless bridal looks that enhance your natural beauty
+                    and match your wedding theme perfectly. Our expert artists use premium products to ensure
+                    long-lasting, HD and waterproof makeup. From traditional to modern bridal styles, we customize every
+                    detail to make you shine on your special day.</h3>
+            </div>
+            <div class="service-box">
+                <h3>Hair Styling Our professional hair styling services include elegant bridal buns, soft curls, trendy
+                    waves, and customized hairstyles to suit your face shape and outfit. We ensure perfect finishing,
+                    volume, and long-lasting hold for every occasion</h3>
+            </div>
+            <div class="service-box">
+                <h3>Facial & Spa We offer advanced facial treatments that deeply cleanse, nourish, and rejuvenate your
+                    skin. Our facials help improve glow, remove dullness, and give you a fresh, radiant look for
+                    weddings and special events. Relax and refresh with our professional spa therapies designed to
+                    relieve stress and detoxify your skin. Our spa treatments improve blood circulation, promote skin
+                    health, and leave you feeling calm and beautiful.</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <h2>Our Work</h2>
+        <div class="gallery">
+            <img src="images/ima5.jpg" alt="image" height="600px" width="300px">
+            <img src="images/ima2.jpg" alt="image" height="400px" width="200px">
+            <img src="images/ima6.jpg" alt="image" height="400px" width="200px">
+            <img src="images/ima4.jpg" alt="image" height="400px" width="200px">
+        </div>
+    </section>
+
+    <section class="section" id="reviews">
+        <h2>Client Reviews</h2>
+
+        <div class="review-box">
+            <form id="reviewForm">
+                <input type="text" id="name" placeholder="Your Name *">
+                <input type="text" id="service" placeholder="Service Name">
+                <div class="stars" id="starRating">
+                    <span data-value="1">★</span>
+                    <span data-value="2">★</span>
+                    <span data-value="3">★</span>
+                    <span data-value="4">★</span>
+                    <span data-value="5">★</span>
+                </div>
+                <textarea id="message" rows="3" placeholder="Write review *"></textarea>
+                <button type="submit" class="btn">Submit</button>
+            </form>
+        </div>
+
+        <div class="average" id="averageRating"></div>
+        <div id="reviewsList"></div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact">
+            <p><strong>📍 Address:</strong> Kisanveer Chowk, Wai, Maharashtra</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Belleza Beauty Makeup Therapy designed by @siddhi_shirke_04</p>
+        <div class="footer-buttons">
+            <a href="https://wa.me/918600900763?text=Hello%20I%20want%20to%20book%20an%20appointment" target="_blank"
+                class="whatsapp-footer">📲 WhatsApp Now</a>
+            <a href="https://instagram.com/belleza_sapanas_makeover0388" target="_blank" class="instagram-footer">📷
+                Instagram</a>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/918600900763?text=Hello%20I%20am%20interested%20in%20your%20services" class="whatsapp-btn"
+        target="_blank">💬</a>
+
+    <script>
+        let selectedRating = 0;
+        const stars = document.querySelectorAll("#starRating span");
+        const form = document.getElementById("reviewForm");
+        const reviewsList = document.getElementById("reviewsList");
+        const averageRating = document.getElementById("averageRating");
+
+        stars.forEach(star => {
+            star.addEventListener("click", () => {
+                selectedRating = star.dataset.value;
+                stars.forEach(s => {
+                    s.classList.remove("active");
+                    if (s.dataset.value <= selectedRating) { s.classList.add("active"); }
+                });
+            });
+        });
+
+        function loadReviews() {
+            let reviews = JSON.parse(localStorage.getItem("bellezaReviews")) || [];
+            reviewsList.innerHTML = "";
+            let total = 0;
+
+            reviews.forEach(r => {
+                total += Number(r.rating);
+                const div = document.createElement("div");
+                div.classList.add("review-card");
+                div.innerHTML = `
+<h4>${r.name}</h4>
+<div class="review-stars">${"★".repeat(r.rating)}</div>
+<p>${r.message}</p>
+<small>${r.date}</small>
+`;
+                reviewsList.appendChild(div);
+            });
+
+            if (reviews.length > 0) {
+                let avg = (total / reviews.length).toFixed(1);
+                averageRating.innerHTML = `⭐ Average Rating: ${avg}/5 (${reviews.length})`;
+            } else {
+                averageRating.innerHTML = "";
+            }
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const service = document.getElementById("service").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !message || selectedRating == 0) {
+                alert("Fill required fields & rating");
+                return;
+            }
+
+            const review = {
+                name, service, message,
+                rating: selectedRating,
+                date: new Date().toLocaleDateString()
+            };
+
+            let reviews = JSON.parse(localStorage.getItem("bellezaReviews")) || [];
+            reviews.unshift(review);
+            localStorage.setItem("bellezaReviews", JSON.stringify(reviews));
+
+            form.reset();
+            selectedRating = 0;
+            stars.forEach(s => s.classList.remove("active"));
+
+            loadReviews();
+        });
+
+        loadReviews();
+    </script>
+</body>
+
+</html>
